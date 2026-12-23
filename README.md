@@ -65,7 +65,7 @@ The scanner defaults to 5% minimum edge. Below that is noise, not signal.
 - **Signal tracking**: SQLite DB with full P&L per signal, sport-level breakdown
 - **Whale scanner**: find sports markets where top traders are concentrated (no API key needed)
 - **Telegram alerts**: push signals to private chat or public channel
-- **Caching**: Polymarket data cached 2 hours (sports markets don't change fast)
+- **Fresh prices**: every scan reads live Polymarket asks and pre-game lines only
 
 ## Commands
 
@@ -73,7 +73,7 @@ The scanner defaults to 5% minimum edge. Below that is noise, not signal.
 python3 scanner.py --scan      # Find mispriced markets (default)
 python3 scanner.py --results   # Show signal track record with P&L
 python3 scanner.py --whales    # Find whale-heavy sports markets
-python3 scanner.py --monitor   # Continuous scanning every 30 min
+python3 scanner.py --monitor   # Scan every 2 minutes, send alerts
 ```
 
 ## Optional: Better Odds Data
@@ -91,7 +91,7 @@ export ODDS_API_KEY=your_key
 ## Optional: Telegram Alerts
 
 ```bash
-export TELEGRAM_TOKEN=your_bot_token
+export TELEGRAM_BOT_TOKEN=your_bot_token
 export TELEGRAM_CHAT_ID=your_chat_id
 export TELEGRAM_PUBLIC_CHANNEL=@your_channel  # optional
 ```
